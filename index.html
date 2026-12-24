@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image studio · Leap examples</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M2 6 12 0v5L7 8v9l5 3v4L2 18zm20 12-8 5v-5l3-2V7l-3-2V0l8 6z"
+          />
+        </svg>
+        Leap <span>/</span> Examples</strong
+      >
+      <a
+        href="https://www.tryleap.ai/docs/generations"
+        target="_blank"
+        rel="noreferrer"
+        >API docs ↗</a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <div class="meta">Text to image / REST API</div>
+        <h1>Image studio</h1>
+        <p>Set the frame and seed. Check the price before you make an image.</p>
+      </div>
+      <div class="grid">
+        <form>
+          <fieldset disabled>
+            <div class="row">
+              <b>FLUX.2 Pro</b><small id="mode">Connecting</small>
+            </div>
+
+            <label for="prompt">Image prompt</label>
+            <textarea id="prompt" required maxlength="4000" rows="4">
+A sailboat on an alpine lake at dusk. Violet pines, a coral sky and a pale yellow sun. Vintage travel poster.</textarea>
+            <div class="options">
+              <div>
+                <label for="ratio">Aspect ratio</label
+                ><select id="ratio">
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                </select>
+              </div>
+              <div>
+                <label for="seed">Seed</label
+                ><input
+                  type="number"
+                  min="0"
+                  max="4294967295"
+                  id="seed"
+                  value="42"
+                  required
+                />
+              </div>
+            </div>
+            <button id="go">Check price</button>
+          </fieldset>
+          <p id="notice"></p>
+          <div role="status" id="status"></div>
+          <button type="button" id="reset" hidden>Reset</button>
+        </form>
+        <section aria-label="Result">
+          <img
+            id="media"
+            alt="Sample print of a sailboat at sunset"
+            src="/print.svg"
+          />
+          <div class="caption row">
+            <span id="caption">Sample illustration</span
+            ><a id="open" target="_blank" rel="noreferrer" href="/print.svg"
+              >Open image ↗</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://app.tryleap.ai/go/api?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=leap_examples&amp;utm_content=flux-image-studio_app"
+        target="_blank"
+        rel="noreferrer"
+        >Get an API key ↗</a
+      ><span>Node.js / JavaScript</span>
+    </footer>
+  </body>
+</html>
