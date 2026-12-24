@@ -8,7 +8,11 @@ async function post(path, body = {}) {
     body: JSON.stringify(body),
   });
   const data = await response.json();
-  if (!response.ok) throw Error(data.error || "Use the local server address.");
+  if (!response.ok)
+    throw Object.assign(Error(data.error || "Use the local server address."), {
+      rejected: data.rejected,
+      beforeSubmission: data.beforeSubmission,
+    });
   return data;
 }
 const message = (text) => ($("status").textContent = text);
@@ -68,7 +72,27 @@ async function track() {
     }
     throw Error("Status checks paused. Resume to check this run.");
   } catch (error) {
-    message(error.message + " Check Leap before you start a new run.");
+    if (error.rejected) {
+      message(error.message);
+      sessionStorage.removeItem(storage);
+      go.hidden = true;
+      reset.hidden = false;
+      reset.textContent = "Start over";
+      return;
+    }
+    if (error.beforeSubmission) {
+      active = null;
+      sessionStorage.removeItem(storage);
+      hideQuote();
+      controls.disabled = false;
+      lock(false);
+      message(error.message + " No run started.");
+      return;
+    }
+    message(
+      error.message +
+        " This run may have started. Check your Leap runs before you start another.",
+    );
     go.textContent = "Resume this run";
     controls.disabled = false;
     reset.hidden = false;

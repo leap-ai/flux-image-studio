@@ -2,13 +2,11 @@
 
 Build a JavaScript image generator. Set an aspect ratio and seed, get a quote, then make one image.
 
-[Use this template](https://github.com/leap-ai/flux-image-studio/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_readme)
-
-![Local demo of FLUX.2 Pro text-to-image app with the Leap API](preview.png)
+[Use this template](https://github.com/leap-ai/flux-image-studio/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_readme)
 
 ## Try the local demo
 
-Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
+Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
 
 ```sh
 git clone https://github.com/leap-ai/flux-image-studio.git
@@ -18,6 +16,37 @@ npm start
 ```
 
 Open [http://127.0.0.1:4311](http://127.0.0.1:4311). Select **Check price**, then **Run demo**. Every demo prompt returns the same local SVG illustration.
+
+![FLUX prompt, seed and aspect ratio beside a sample cable car illustration](preview.png)
+
+## Compare two prompts with the same seed
+
+Keep the seed and shape fixed. Change “midday” to “blue hour” to compare lighting. A seed helps you control one variable. It cannot guarantee the same pixels across model revisions.
+
+This is the body for `POST /v1/quotes`.
+
+```json
+{
+  "model": "black-forest-labs/flux-2-pro",
+  "input": {
+    "prompt": "A red cable car above the Alps at midday, gouache poster",
+    "aspect_ratio": "2:3",
+    "seed": 724,
+    "n": 1
+  }
+}
+```
+
+Check the current `seed` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+
+```sh
+node --input-type=module <<'JS'
+const response = await fetch("https://api.tryleap.ai/v1/public/models/black-forest-labs/flux-2-pro")
+if (!response.ok) throw Error("Model lookup failed " + response.status)
+const model = await response.json()
+console.log(model.id, model.status, model.input_schema.properties.seed)
+JS
+```
 
 ## Connect to Leap
 
@@ -37,13 +66,15 @@ Open the result to save it. The signed link expires after 24 hours.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
 1. The server builds the [FLUX.2 Pro input](https://api.tryleap.ai/v1/public/models/black-forest-labs/flux-2-pro) from the prompt, shape and seed.
-2. It calls [POST /v1/quotes](https://www.tryleap.ai/docs/pricing). The quote lasts five minutes in this app.
+2. It calls [POST /v1/quotes](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs). The quote lasts five minutes in this app.
 3. On confirmation it checks the price again. A change stops the request. A quote does not lock the price.
-4. The server sends [POST /v1/generations](https://www.tryleap.ai/docs/generations) with an idempotency key. A retry uses the same key.
+4. The server sends [POST /v1/generations](https://www.tryleap.ai/docs/generations?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs) with an idempotency key. A retry uses the same key.
 5. The browser checks the run until the image arrives. Reload the same tab to resume.
 
 The server keeps run details in memory for up to 24 hours. A restart clears them.
 If you lose the session, check your runs in Leap before you start another one.
+
+If the first submission times out, check your runs in Leap. **Resume this run** sends the same request and key if the server still needs a run ID. If Leap never received the original request, this can start a paid run at the current price.
 
 ## Before you publish your own app
 
@@ -53,8 +84,8 @@ Add sign-in, per-user access checks, rate limits and a budget before you expose 
 Store each run and its idempotency key with its owner in a database.
 
 For a 401, check the key on the server. For a 403, check its scopes.
-For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
-For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs).
 
 The Leap mark identifies the API provider. Replace it with your own branding for your project.
 
