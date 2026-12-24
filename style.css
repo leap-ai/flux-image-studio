@@ -249,3 +249,9 @@ section img {
   aspect-ratio: 1;
   max-height: none;
 }
+
+.mark {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+}
