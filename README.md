@@ -1,27 +1,39 @@
-# FLUX.2 Pro text-to-image app with the Leap API
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/flux-image-studio/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/flux-image-studio/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/flux-image-studio/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/flux-image-studio/main/artwork/desktop.webp" width="100%" alt="Say it. See it. A silk scarf in the wind on a ferry deck and a salt flat at dusk, from the FLUX.2 Pro gallery.">
+</picture>
 
-Build a JavaScript image generator. Set an aspect ratio and seed, get a quote, then make one image.
+# FLUX.2 Pro text to image with Node.js
+
+Set a seed and frame, then check the price before you make an image. [Make your own](#connect-to-leap).
 
 [Use this template](https://github.com/leap-ai/flux-image-studio/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_readme)
 
-## Try the local demo
-
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/flux-image-studio.git
-cd flux-image-studio
-npm test
-npm start
+cd flux-image-studio && npm start
 ```
 
 Open [http://127.0.0.1:4311](http://127.0.0.1:4311). Select **Check price**, then **Run demo**. Every demo prompt returns the same local SVG illustration.
 
+The header shows examples from [Leap’s gallery](https://www.tryleap.ai/models/black-forest-labs/flux-2-pro?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_gallery). Live results vary. For a portrait like the gallery example, try **A silk scarf in the wind on a ferry deck, candid portrait at golden hour**. Select **2:3** and use the same seed when comparing two prompts.
+
+<details>
+<summary>See the local demo and run its tests</summary>
+
 ![FLUX prompt, seed and aspect ratio beside a sample cable car illustration](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Compare two prompts with the same seed
 
-Keep the seed and shape fixed. Change “midday” to “blue hour” to compare lighting. A seed helps you control one variable. It cannot guarantee the same pixels across model revisions.
+Keep the seed and shape fixed. Change “golden hour” to “blue hour” to compare lighting. A seed helps you control one variable. It cannot guarantee the same pixels across model revisions.
 
 This is the body for `POST /v1/quotes`.
 
@@ -29,7 +41,7 @@ This is the body for `POST /v1/quotes`.
 {
   "model": "black-forest-labs/flux-2-pro",
   "input": {
-    "prompt": "A red cable car above the Alps at midday, gouache poster",
+    "prompt": "A silk scarf in the wind on a ferry deck, candid portrait at golden hour",
     "aspect_ratio": "2:3",
     "seed": 724,
     "n": 1
@@ -37,7 +49,7 @@ This is the body for `POST /v1/quotes`.
 }
 ```
 
-Check the current `seed` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+Check the current `seed` range from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
 
 ```sh
 node --input-type=module <<'JS'
@@ -87,6 +99,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE)
