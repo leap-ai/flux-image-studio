@@ -20,7 +20,13 @@ cd flux-image-studio && npm start
 
 Open [http://127.0.0.1:4311](http://127.0.0.1:4311). Select **Check price**, then **Run demo**. Every demo prompt returns the same local SVG illustration.
 
-The header shows examples from [Leap’s gallery](https://www.tryleap.ai/models/black-forest-labs/flux-2-pro?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_gallery). Live results vary. For a portrait like the gallery example, try **A silk scarf in the wind on a ferry deck, candid portrait at golden hour**. Select **2:3** and use the same seed when comparing two prompts.
+## Examples made on Leap
+
+[![FLUX.2 Pro made a ferry portrait, a salt flat at dusk and a runaway disco ball.](artwork/gallery.webp)](https://www.tryleap.ai/models/black-forest-labs/flux-2-pro?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_gallery)
+
+[See the full gallery on Leap](https://www.tryleap.ai/models/black-forest-labs/flux-2-pro?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=flux-image-studio_gallery). These are examples from the public catalog. Your results will vary.
+
+For a portrait like the gallery example, try **A silk scarf in the wind on a ferry deck, candid portrait at golden hour**. Select **2:3** and use the same seed when comparing two prompts.
 
 <details>
 <summary>See the local demo and run its tests</summary>
